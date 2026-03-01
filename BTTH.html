@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let students = [];
+        let running = true;
+
+        while (running) {
+            let choice = prompt(
+                `===== STUDENT MANAGEMENT =====
+            1.Create Student
+            2.Read All Students
+            3.Filter Scholarship Candidates
+            4.Update Student Profile
+            5.Delete Student
+            6.Compliance Verification
+            7.Academic Statistics
+            8.Data Normalization
+            0.Exit`);
+
+            switch (choice) {
+
+                case "1": {
+                    let id = prompt("Enter student ID:");
+                    let name = prompt("Enter full name:");
+                    let age = Number(prompt("Enter age:"));
+                    let gpa = Number(prompt("Enter GPA:"));
+                    let status = prompt("Enter status (active or inactive):");
+
+                    let student = { id, name, age, gpa, status };
+                    students.push(student);
+                    console.log("Student created successfully", student);
+                    break;
+                }
+
+                case "2": {
+                    if (students.length === 0) {
+                        console.log("No students available");
+                        break;
+                    }
+
+                    let output = "ID Name Age GPA Status ";
+
+                    for (let s of students) {
+                        output += `${s.id} ${s.name} ${s.age} ${s.gpa} ${s.status} `;
+                    }
+
+                    console.log(output);
+                    console.log(students);
+                    break;
+                }
+
+                case "3": {
+                    let result = students.filter(s => s.gpa > 8.0);
+                    console.log("Scholarship candidates:", result);
+                    break;
+                }
+
+                case "4": {
+                    let id = prompt("Enter student ID to update:");
+                    let student = students.find(s => s.id === id);
+
+                    if (!student) {
+                        console.log("Student not found");
+                    } else {
+                        student.name = prompt("Enter new name:");
+                        student.gpa = Number(prompt("Enter new GPA:"));
+                        console.log("Student updated successfully", student);
+                    }
+                    break;
+                }
+
+                case "5": {
+                    let id = prompt("Enter student ID to delete:");
+                    let index = students.findIndex(s => s.id === id);
+
+                    if (index === -1) {
+                        console.log("Student not found");
+                    } else {
+                        students.splice(index, 1);
+                        console.log("Student deleted successfully");
+                    }
+                    break;
+                }
+
+                case "6": {
+                    let hasMinor = students.some(s => s.age < 18);
+                    let allActive = students.every(s => s.status === "active");
+
+                    console.log("Exists student age < 18:", hasMinor);
+                    console.log("All students active:", allActive);
+                    break;
+                }
+
+                case "7": {
+                    if (students.length === 0) {
+                        console.log("No data available");
+                        break;
+                    }
+
+                    let totalGPA = students.reduce((sum, s) => sum + s.gpa, 0);
+                    console.log("Total GPA:", totalGPA.toFixed(2));
+                    break;
+                }
+
+                case "8": {
+                    let normalized = students.map(s => ({
+                        id: s.id,
+                        name: s.name.toUpperCase(),
+                        age: s.age,
+                        gpa: s.gpa,
+                        status: s.status
+                    }));
+
+                    console.log("Normalized data:", normalized);
+                    break;
+                }
+
+                case "0":
+                    running = false;
+                    console.log("Program terminated");
+                    break;
+
+                default:
+                    console.log("Invalid choice");
+            }
+        }
+    </script>
+</body>
+
+</html>
